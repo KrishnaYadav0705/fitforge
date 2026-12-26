@@ -19,6 +19,11 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+// Root route
+app.get('/', (_req, res) => {
+  res.json({ status: 'ok', message: 'FitForge API is running.' });
+});
+
 // Health check
 app.get('/api/health', async (_req, res) => {
   try {
